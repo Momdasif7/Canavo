@@ -26,6 +26,7 @@ jobs:
     timeout-minutes: 20
     env:
       DATABASE_URL: postgresql://canavo:canavo@localhost:5432/canavo?schema=public
+      DATABASE_URL_UNPOOLED: postgresql://canavo:canavo@localhost:5432/canavo?schema=public
       NEXT_PUBLIC_API_URL: http://localhost:4000
     steps:
       - uses: actions/checkout@v4
@@ -83,6 +84,7 @@ jobs:
           --health-cmd "redis-cli ping" --health-interval 5s --health-retries 10
     env:
       DATABASE_URL: postgresql://canavo:canavo@localhost:5432/canavo?schema=public
+      DATABASE_URL_UNPOOLED: postgresql://canavo:canavo@localhost:5432/canavo?schema=public
       # Migrations run as the owner; the app connects as a NON-superuser so row-level security is enforced.
       IT_DATABASE_URL: postgresql://canavo:canavo@localhost:5432/canavo_it?schema=public
       IT_APP_DATABASE_URL: postgresql://canavo_app_it:canavo_app_it@localhost:5432/canavo_it?schema=public
@@ -122,6 +124,7 @@ jobs:
           --health-cmd "pg_isready -U canavo" --health-interval 5s --health-retries 10
     env:
       DATABASE_URL: postgresql://canavo:canavo@localhost:5432/canavo_e2e?schema=public
+      DATABASE_URL_UNPOOLED: postgresql://canavo:canavo@localhost:5432/canavo_e2e?schema=public
       PGPASSWORD: canavo
       PORT: 4180
       CORS_ORIGINS: http://localhost:3280
@@ -191,6 +194,7 @@ jobs:
           --health-cmd "pg_isready -U canavo" --health-interval 5s --health-retries 10
     env:
       DATABASE_URL: postgresql://canavo:canavo@localhost:5432/canavo_k6?schema=public&connection_limit=10
+      DATABASE_URL_UNPOOLED: postgresql://canavo:canavo@localhost:5432/canavo_k6?schema=public&connection_limit=10
       PORT: 4000
       LOG_LEVEL: warn
     steps:

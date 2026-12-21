@@ -20,6 +20,8 @@ export default defineConfig({
     env: {
       NODE_ENV: "test",
       DATABASE_URL: APP_DB,
+      // Prisma directUrl (migrations); Neon in production, the same database locally
+      DATABASE_URL_UNPOOLED: DB,
       IT_DATABASE_URL: DB,
       IT_APP_DATABASE_URL: APP_DB,
       JWT_ACCESS_SECRET: "it-access-secret-0123456789abcdef0123456789",

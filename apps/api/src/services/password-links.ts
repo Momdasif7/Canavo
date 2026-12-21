@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { reportError } from "../lib/observability";
 import { bcrypt } from "../lib/bcrypt-pool";
 import { passwordProblems } from "@canavo/shared";
 import { platformPrisma } from "../db";
@@ -30,6 +31,8 @@ export interface LinkUser {
 
 export interface LinkDelivery {
   channel: "email" | "sms" | "none";
+  /** Email / SMS was attempted but the provider refused or was unreachable: the link exists, ask again once fixed */
+  failed?: boolean;
   /** Development only (never in production): the link itself, for testing without email/SMS */
   devLink?: string;
   expiresAt: Date;
@@ -54,20 +57,31 @@ export async function sendPasswordLink(user: LinkUser, purpose: PasswordLinkPurp
   const invite = purpose === "INVITE";
   const validFor = invite ? "72 hours" : "30 minutes";
   if (user.email && smtpConfigured()) {
-    await sendMail({
-      to: user.email,
-      subject: invite ? "Set your CANAVO password" : "Reset your CANAVO password",
-      html:
-        `<p>Hello ${escapeHtml(user.name)},</p>` +
-        `<p>${invite ? "Your CANAVO account is ready. Set your password to sign in:" : "Use this link to set a new CANAVO password:"}</p>` +
-        `<p><a href="${url}">${invite ? "Set my password" : "Reset my password"}</a></p>` +
-        `<p>The link works once and expires in ${validFor}. If you didn't ask for this, ignore this email; your password stays the same.</p>`,
-    }, { scope: "platform" });
-    return { channel: "email", expiresAt };
+    try {
+      await sendMail({
+        to: user.email,
+        subject: invite ? "Set your CANAVO password" : "Reset your CANAVO password",
+        html:
+          `<p>Hello ${escapeHtml(user.name)},</p>` +
+          `<p>${invite ? "Your CANAVO account is ready. Set your password to sign in:" : "Use this link to set a new CANAVO password:"}</p>` +
+          `<p><a href="${url}">${invite ? "Set my password" : "Reset my password"}</a></p>` +
+          `<p>The link works once and expires in ${validFor}. If you didn't ask for this, ignore this email; your password stays the same.</p>`,
+      }, { scope: "platform" });
+      return { channel: "email", expiresAt };
+    } catch (e) {
+      // The account / business is already saved: report the delivery failure instead of failing the request.
+      reportError(e, { kind: "password-link", userId: user.id, purpose });
+      return { channel: "email", failed: true, expiresAt };
+    }
   }
   if (smsConfigured()) {
-    await sendSms(user.phone, `CANAVO: ${invite ? "set" : "reset"} your password (valid ${validFor}, one use): ${url}`, { scope: "platform" });
-    return { channel: "sms", expiresAt };
+    try {
+      await sendSms(user.phone, `CANAVO: ${invite ? "set" : "reset"} your password (valid ${validFor}, one use): ${url}`, { scope: "platform" });
+      return { channel: "sms", expiresAt };
+    } catch (e) {
+      reportError(e, { kind: "password-link", userId: user.id, purpose });
+      return { channel: "sms", failed: true, expiresAt };
+    }
   }
   if (isProd) {
     // Unreachable with the production config check (D13); never log a live link in production.

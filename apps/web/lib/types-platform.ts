@@ -96,6 +96,8 @@ export interface BusinessCreateResult {
 /** Where a password setup/reset link went (devLink only outside production). */
 export interface LinkDelivery {
   channel: "email" | "sms" | "none";
+  /** The email / SMS provider refused or was unreachable: nothing was delivered */
+  failed?: boolean;
   devLink?: string;
   expiresAt: string;
 }

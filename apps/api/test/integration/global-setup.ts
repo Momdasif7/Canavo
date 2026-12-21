@@ -13,7 +13,7 @@ export default async function setup() {
   await p.$executeRawUnsafe(`DROP DATABASE IF EXISTS "${dbName}" WITH (FORCE)`);
   await p.$executeRawUnsafe(`CREATE DATABASE "${dbName}"`);
   await p.$disconnect();
-  execSync("npx prisma migrate deploy", { stdio: "pipe", env: { ...process.env, DATABASE_URL: url.toString() } });
+  execSync("npx prisma migrate deploy", { stdio: "pipe", env: { ...process.env, DATABASE_URL: url.toString(), DATABASE_URL_UNPOOLED: url.toString() } });
 
   // The app role: login, no superuser, no BYPASSRLS — like a production database user.
   const app = new URL(process.env.IT_APP_DATABASE_URL ?? "postgresql://canavo_app_it:canavo_app_it@localhost:5433/canavo_it?schema=public");
