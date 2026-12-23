@@ -243,8 +243,9 @@ Integrations page). `POST {PUBLIC_API_URL}/webhooks/razorpay` remains for the pl
 | `npm run backup:drill -w @canavo/api` | Backup → restore into a scratch DB → compare counts and money (staging only) |
 | `npm run seed -w @canavo/api` | Seed demo data; each module's seed is idempotent |
 | `docker build -f apps/api/Dockerfile -t canavo-api .` | Production API image (runs `prisma migrate deploy` on start) |
+| `npm run rebrand -- "New Name" [--slug newname] [--tagline "..."] [--dry-run]` | Rename the product everywhere (text, npm scope `@newname/*`, DB/docker names, domains, mobile name/slug/scheme/bundle ids, file names). Lockfiles are edited in place (workspace names only, no hashes). Then replace logos/icons, `npm install`, build and test. See [scripts/rebrand.mjs](scripts/rebrand.mjs). |
 
-CI: [.github/workflows/ci.yml](.github/workflows/ci.yml).
+CI: [.github/workflows/ci.yml](.github/workflows/ci.yml). Third-party licences: [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 ## Engineering notes
 

@@ -20,7 +20,8 @@
     "security:sast": "sh scripts/security/sast.sh",
     "test:smoke-pack": "node scripts/qa/regression.mjs smoke",
     "test:critical": "node scripts/qa/regression.mjs critical",
-    "test:regression": "node scripts/qa/regression.mjs regression"
+    "test:regression": "node scripts/qa/regression.mjs regression",
+    "rebrand": "node scripts/rebrand.mjs"
   },
   "devDependencies": {
     "turbo": "^2.5.0",
