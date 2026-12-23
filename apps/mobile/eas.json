@@ -13,12 +13,12 @@
     "preview": {
       "distribution": "internal",
       "android": { "buildType": "apk" },
-      "env": { "EXPO_PUBLIC_API_URL": "https://staging-api.canavo.in" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://staging-api.example.com" }
     },
     "production": {
       "android": { "buildType": "app-bundle" },
       "ios": { "resourceClass": "m-medium" },
-      "env": { "EXPO_PUBLIC_API_URL": "https://api.canavo.in" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://api.example.com" }
     }
   },
   "submit": {

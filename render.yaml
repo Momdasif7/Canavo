@@ -48,16 +48,16 @@ services:
       # 32-byte key, base64 or hex: `openssl rand -base64 32`. Losing it makes encrypted Aadhaar and WhatsApp tokens unreadable.
       - key: DATA_ENCRYPTION_KEY
         sync: false
-      # Vercel production domain(s) + previews, e.g. https://app.canavo.in,https://*.vercel.app
+      # Vercel production domain(s) + previews, e.g. https://app.example.com,https://*.vercel.app
       - key: CORS_ORIGINS
         sync: false
-      # Public URL of this API, e.g. https://canavo-api.onrender.com (used in receipt links)
+      # Public URL of this API, e.g. https://api.example.com (used in receipt links)
       - key: PUBLIC_API_URL
         sync: false
-      # Web app URL, e.g. https://app.canavo.in (password setup / reset links)
+      # Web app URL, e.g. https://app.example.com (password setup / reset links)
       - key: WEB_APP_URL
         sync: false
-      # Optional: ".canavo.in" when the web app and API share a domain (app. + api.) → web sessions in httpOnly cookies
+      # Optional: ".example.com" when the web app and API share a domain (app. + api.) → web sessions in httpOnly cookies
       - key: AUTH_COOKIE_DOMAIN
         sync: false
       # Render's load balancer is on a private network
@@ -119,6 +119,11 @@ services:
         sync: false
       - key: SMTP_FROM
         sync: false
+      # Or send over HTTPS where SMTP ports are blocked: brevo | resend | gmail (see docs/SETUP_GUIDE.md)
+      - key: MAIL_API_PROVIDER
+        sync: false
+      - key: MAIL_API_KEY
+        sync: false
       - key: EXPO_ACCESS_TOKEN
         sync: false
     disk:
@@ -173,6 +178,10 @@ services:
         fromService: { type: web, name: canavo-api, envVarKey: SMTP_PASS }
       - key: SMTP_FROM
         fromService: { type: web, name: canavo-api, envVarKey: SMTP_FROM }
+      - key: MAIL_API_PROVIDER
+        fromService: { type: web, name: canavo-api, envVarKey: MAIL_API_PROVIDER }
+      - key: MAIL_API_KEY
+        fromService: { type: web, name: canavo-api, envVarKey: MAIL_API_KEY }
       - key: MSG91_AUTH_KEY
         fromService: { type: web, name: canavo-api, envVarKey: MSG91_AUTH_KEY }
       - key: MSG91_ALERT_TEMPLATE_ID

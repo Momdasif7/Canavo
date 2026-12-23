@@ -176,7 +176,7 @@ export default function LoyaltySettingsPage() {
       />
 
       <fieldset disabled={!canEdit || saving} className="space-y-4">
-        {!canEdit && <Alert tone="info">Only super admins and outlet managers can change loyalty settings.</Alert>}
+        {!canEdit && <Alert tone="info">Only the owner and outlet managers can change loyalty settings.</Alert>}
         {error && <Alert>{error}</Alert>}
 
         <Card>

@@ -54,7 +54,7 @@ The blueprint creates it. Otherwise: **New → Web Service** → this repo → *
    | `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `RECEIPT_LINK_SECRET` | the blueprint generates them; otherwise `openssl rand -hex 32` each |
    | `DATA_ENCRYPTION_KEY` | `openssl rand -base64 32`. **Required.** The API refuses to start without it. **Store a copy in a password manager**: without it, encrypted Aadhaar numbers and every store's integration keys (Razorpay, SMTP, MSG91, WhatsApp) can't be read — owners would have to re-enter them. |
    | `CORS_ORIGINS` | your web domain(s), e.g. `https://app.example.in,https://*.vercel.app` (the wildcard allows Vercel preview links) |
-   | `PUBLIC_API_URL` | this service's URL, e.g. `https://canavo-api.onrender.com` (or your API domain) |
+   | `PUBLIC_API_URL` | this service's URL, e.g. `https://api.example.com` (or your API domain) |
    | `WEB_APP_URL` | the web app's URL, e.g. `https://app.example.in`. **Required.** Password setup and reset links point here. |
    | `SMTP_*` **or** `MSG91_AUTH_KEY` + `MSG91_ALERT_TEMPLATE_ID` | **At least one is required.** New owners get a "set your password" link and locked-out users a reset link. The platform never types or sees anyone's password. |
    | `AUTH_COOKIE_DOMAIN` | optional, e.g. `.example.in`, when the web app and API run on `app.` and `api.` of your domain. Web sessions then move to httpOnly cookies, which a malicious script can't steal ([ADR 0006](../build/adr/0006-web-session-cookies.md)). |
@@ -138,7 +138,7 @@ The blueprint creates it from the same Docker image, with the start command `nod
 3. Framework: Next.js (auto). `apps/web/vercel.json` already sets these:
    - install: `npm ci` at the repo root (npm workspaces);
    - build: build `@canavo/shared`, then the web app.
-4. **Environment Variables** (Production and Preview): `NEXT_PUBLIC_API_URL=https://canavo-api.onrender.com`, or your API domain, with no trailing slash. It is baked in at build time, so **redeploy** after changing it.
+4. **Environment Variables** (Production and Preview): `NEXT_PUBLIC_API_URL=https://api.example.com`, or your API domain, with no trailing slash. It is baked in at build time, so **redeploy** after changing it.
    - Optional: `NEXT_PUBLIC_SESSION_MODE`.
      - `auto` (default) uses httpOnly cookie sessions when the browser shares cookies with the API, otherwise localStorage.
      - `storage` keeps the old behaviour.
@@ -150,7 +150,7 @@ The blueprint creates it from the same Docker image, with the start command `nod
 
 ## 4. Mobile app
 
-Set `EXPO_PUBLIC_API_URL=https://canavo-api.onrender.com` (or your API domain) in `apps/mobile/.env` or the EAS environment. Then run `eas build -p android --profile production` followed by `eas submit`. See `apps/mobile/STORE_RELEASE.md`.
+Set `EXPO_PUBLIC_API_URL=https://api.example.com` (or your API domain) in `apps/mobile/.env` or the EAS environment. Then run `eas build -p android --profile production` followed by `eas submit`. See `apps/mobile/STORE_RELEASE.md`.
 
 ## 5. After every deployment (5 minutes)
 
