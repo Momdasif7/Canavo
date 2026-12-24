@@ -65,8 +65,8 @@ export async function startJobRunner(
       retryLimit: 2,
       retryDelay: 10,
       retryBackoff: true,
-      // pg-boss rejects expirations over 24 h (daily jobs would otherwise ask for 4 days and stop every job starting)
-      expireInSeconds: Math.min(86_400, Math.max(120, windowSeconds * 4)),
+      // pg-boss requires expirations under 24 h (daily jobs would otherwise ask for 4 days and stop every job starting)
+      expireInSeconds: Math.min(82_800, Math.max(120, windowSeconds * 4)),
       retentionDays: 2,
       deadLetter: dead,
     });
